@@ -1,0 +1,192 @@
+=== KoraSMTP for Amazon SES ===
+Contributors: slbarriosdev
+Tags: amazon ses, smtp, email, email log, transactional email
+Requires at least: 5.9
+Tested up to: 7.1
+Requires PHP: 7.4
+Stable tag: 1.3.0
+License: GPLv2 or later
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
+
+Send every WordPress email through Amazon SES (SMTP or API), with email logs, statistics, alerts and bounce handling.
+
+== Description ==
+
+KoraSMTP for Amazon SES connects wp_mail() to Amazon Simple Email Service, over SMTP or the SES v2 API. You need your own Amazon Web Services account with Amazon SES set up.
+
+**Connections**
+
+* Multiple Amazon SES connections, each over SMTP or the SES v2 API (HTTPS, port 443).
+* Step-by-step wizard to create connections and an info page per connection.
+* Additional senders per connection and automatic routing by the From address.
+* Default connection and fallback connection (another SES connection or PHP mail()) with transparent retry.
+* Health status per connection ("needs attention").
+
+**Sending**
+
+* SMTP connection to any SES region (STARTTLS 587/2587, TLS 465/2465, 25) or to a custom endpoint (FIPS/VPC).
+* Credentials stored encrypted (AES-256 + HMAC) or defined in wp-config.php.
+* Forced sender email and name, Return-Path, default Reply-To.
+* Configuration Sets (X-SES-CONFIGURATION-SET) and message tags (X-SES-MESSAGE-TAGS).
+* Connection test (handshake + AUTH without sending) and test email with the full SMTP transcript.
+* Simulation mode, global on/off switch and automatic plain-text version.
+
+**Logs and dashboard**
+
+* Every email is logged with its SES Message-ID, status, source (plugin/theme), headers, body and attachments.
+* Search, status and date filters, sandboxed HTML preview, single and bulk resend, delete.
+* Automatic cleanup based on the retention period.
+* Dashboard with sending chart, day/hour heatmap, sending per connection, recent activity and sources; WordPress dashboard widget.
+* Resend to the original recipient, to your own email or to another address.
+
+**Amazon SES account (optional, with an IAM key)**
+
+* Daily quota, maximum send rate, sandbox/production status.
+* List, verify and delete identities; DKIM records ready to copy.
+* SMTP password generator from a Secret Access Key.
+
+**Alerts and bounces**
+
+* Failure alerts by email, Slack, Discord, Telegram, Pushover and JSON webhook, with rate limiting.
+* Daily or weekly summary.
+* HTTPS endpoint for Amazon SNS with signature verification: confirms the subscription, marks emails as delivered/bounced/complaint and keeps a local suppression list.
+
+**Languages**
+
+* Fully translatable (English by default). The plugin follows the site or user language.
+
+**Other**
+
+* WP-CLI: `wp ses-smtp connections|check|test|stats|prune`.
+* Multisite, light/dark theme, clean uninstall.
+
+**Trademarks**
+
+KoraSMTP for Amazon SES is an independent plugin. It is not affiliated with, endorsed or sponsored by Amazon.com, Inc. or Amazon Web Services, Inc. Amazon Web Services, AWS and Amazon SES are trademarks of Amazon.com, Inc. or its affiliates.
+
+== External services ==
+
+This plugin connects to the third-party services below. Nothing is sent to any of them until you configure and enable the related feature, and no data is ever sent to the plugin author.
+
+= Amazon Simple Email Service (Amazon SES) =
+
+The core service of the plugin: it delivers your site's emails. When WordPress sends an email (or you send a test), the plugin connects to the Amazon SES SMTP endpoint of the region you chose (`email-smtp.<region>.amazonaws.com`) or to the SES v2 API (`email.<region>.amazonaws.com`) and sends the full message: sender, recipients, subject, headers, body and attachments, authenticated with your SMTP credentials or IAM key. If you add an IAM key, the plugin also calls the SES API when you open the dashboard or the identities screen, to read your sending quota and account status and to list, create or delete identities.
+
+* Terms: https://aws.amazon.com/service-terms/
+* Privacy policy: https://aws.amazon.com/privacy/
+
+= Amazon Simple Notification Service (Amazon SNS) =
+
+Only if you enable "Bounces & complaints (SNS)". Amazon SNS posts bounce, complaint and delivery notifications to a REST endpoint of your site. To verify each notification, the plugin downloads the SNS signing certificate from `sns.<region>.amazonaws.com`, and when a new subscription arrives it calls the SubscribeURL sent by SNS to confirm it. No site data is sent in these requests.
+
+* Terms: https://aws.amazon.com/service-terms/
+* Privacy policy: https://aws.amazon.com/privacy/
+
+= Slack =
+
+Only if you enable Slack alerts. When an email fails (or you send a test alert), the plugin posts the site name, the subject, recipients, connection and error of the failed emails, and a link to the logs to the Slack Incoming Webhook URL you entered.
+
+* Terms: https://slack.com/terms-of-service
+* Privacy policy: https://slack.com/trust/privacy/privacy-policy
+
+= Discord =
+
+Only if you enable Discord alerts. Same data as Slack, sent to the Discord webhook URL you entered.
+
+* Terms: https://discord.com/terms
+* Privacy policy: https://discord.com/privacy
+
+= Telegram =
+
+Only if you enable Telegram alerts. Same data as Slack, sent to `api.telegram.org` with your bot token and chat ID. When you click the button to find chats, the plugin calls the Telegram Bot API (getUpdates) with your bot token to list the chats that wrote to the bot.
+
+* Terms: https://telegram.org/tos
+* Privacy policy: https://telegram.org/privacy
+
+= Pushover =
+
+Only if you enable Pushover alerts. Same data as Slack, sent to `api.pushover.net` with your application token and user key.
+
+* Terms: https://pushover.net/terms
+* Privacy policy: https://pushover.net/privacy
+
+= Custom webhook =
+
+Only if you enable the JSON webhook. The plugin posts the site URL, the alert title, the failed emails (subject, recipients, connection, error) and a link to the logs to the URL you entered. That service is chosen and controlled by you.
+
+== Source code ==
+
+All the plugin code is included uncompiled and unminified: there is no build step. `assets/js/admin.js` and `assets/css/admin.css` are the hand-written source files of the admin screen and can be read and edited directly. The plugin bundles no third-party libraries.
+
+== Installation ==
+
+1. Upload the `korasmtp-for-amazon-ses` folder to `/wp-content/plugins/`, or install it from Plugins → Add New, and activate it.
+2. Open KoraSMTP for Amazon SES in the left admin menu → Settings → Add connection.
+3. Follow the wizard: sending method (SMTP or API), credentials, verified sender.
+4. Click "Test credentials" and then send a test email.
+
+= Defining credentials in wp-config.php =
+
+    define( 'ASES_SMTP_USERNAME', 'AKIA...' );
+    define( 'ASES_SMTP_PASSWORD', '...' );
+    define( 'ASES_SMTP_REGION', 'us-east-1' );
+    define( 'ASES_AWS_ACCESS_KEY_ID', 'AKIA...' );       // optional, API
+    define( 'ASES_AWS_SECRET_ACCESS_KEY', '...' );       // optional, API
+    define( 'ASES_ENCRYPTION_KEY', '...' );              // optional
+    define( 'ASES_KEEP_DATA', true );                    // keep data when the plugin is deleted
+
+== Frequently Asked Questions ==
+
+= Do I need an Amazon Web Services account? =
+
+Yes. The plugin sends through your own Amazon SES account. You need a verified domain or email address in Amazon SES and either SMTP credentials or an IAM access key.
+
+= Does it work with emails from other plugins? =
+
+Yes. Anything that uses wp_mail(), which is practically all of WordPress (WooCommerce, contact forms, password resets…), is sent through Amazon SES.
+
+= Where are the credentials stored? =
+
+Encrypted (AES-256 + HMAC) in the WordPress database, keyed from your site's salts, or not stored at all if you define them in wp-config.php.
+
+= What happens if Amazon SES fails? =
+
+If you set a fallback connection, the same email is retried right away with it (another SES connection or PHP mail()), and you can be alerted.
+
+== Hooks ==
+
+* `ases_manage_capability` (filter): capability required (default `manage_options`).
+* `ases_sns_event` (action): `( $type, $event, $log )` for every SNS event received.
+
+== Screenshots ==
+
+1. Dashboard: sent and failed emails, sending activity chart, activity heatmap and recent emails.
+2. Connection wizard: choose between Amazon SES SMTP and the Amazon SES API (HTTPS).
+3. Email logs: search and filter every email WordPress sends, view its content or resend it.
+4. Alerts: failure notifications by email, Slack, Discord, Telegram, Pushover or webhook, plus a periodic sending summary.
+5. Send test email: check that WordPress delivers correctly through Amazon SES.
+
+== Changelog ==
+
+= 1.3.0 =
+* Renamed to "KoraSMTP for Amazon SES" (slug and text domain `korasmtp-for-amazon-ses`). Settings, logs and SNS endpoints from earlier versions keep working.
+* Translations are now provided by translate.wordpress.org.
+* New logo and colors.
+* WordPress.org guidelines: external services documented, inline scripts and styles enqueued, stricter escaping and SQL preparation.
+
+= 1.2.2 =
+* KoraSMTP for Amazon SES now has its own entry in the left admin menu, with the plugin logo and links to Dashboard, Settings, Send test, Logs, Alerts and Documentation. The old Settings address redirects there.
+
+= 1.2.1 =
+* The admin screen now uses the full width of the window (no maximum width).
+
+= 1.2.0 =
+* The interface is now in English and translatable. It follows the site/user language.
+* Dates and numbers use the user's locale format.
+* The SMTP server field can be edited in the connection wizard.
+
+= 1.1.0 =
+* Multiple connections, API transport, additional senders, routing and fallback, wizard, heatmap, Telegram and Pushover, resend to another address.
+
+= 1.0.0 =
+* Initial release.

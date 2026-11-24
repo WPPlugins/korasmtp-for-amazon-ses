@@ -1,0 +1,1928 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: KoraSMTP for Amazon SES 1.3.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-11-16 00:00+0000\n"
+"PO-Revision-Date: 2026-11-16 00:00+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Domain: korasmtp-for-amazon-ses\n"
+
+msgid "KoraSMTP for Amazon SES"
+msgstr ""
+
+msgid "KoraSMTP for Amazon SES is active twice. Deactivate and delete the older copy of the plugin."
+msgstr ""
+
+msgid "KoraSMTP for Amazon SES v%s · Send your WordPress emails through Amazon SES"
+msgstr ""
+
+msgid "You have not set up your Amazon SES credentials yet. Emails are still being sent with PHP mail()."
+msgstr ""
+
+msgid "Set up now"
+msgstr ""
+
+msgid "Simulation mode is on: no email leaves this site."
+msgstr ""
+
+msgid "Disable"
+msgstr ""
+
+msgid "Email simulation is on"
+msgstr ""
+
+msgid "Settings"
+msgstr ""
+
+msgid "Logs"
+msgstr ""
+
+msgid "Emails sent with Amazon SES"
+msgstr ""
+
+msgid "Sent"
+msgstr ""
+
+msgid "Failed"
+msgstr ""
+
+msgid "Today"
+msgstr ""
+
+msgid "Last 7 days"
+msgstr ""
+
+msgid "Total"
+msgstr ""
+
+msgid "View dashboard"
+msgstr ""
+
+msgid "Email logs"
+msgstr ""
+
+msgid "[%s] KoraSMTP for Amazon SES alert test"
+msgstr ""
+
+msgid "(no subject)"
+msgstr ""
+
+msgid "Also, %d failures were skipped because of the alert limit."
+msgstr ""
+
+msgid "View email logs:"
+msgstr ""
+
+msgid "Open logs"
+msgstr ""
+
+msgid "Invalid Telegram token."
+msgstr ""
+
+msgid "Daily email summary"
+msgstr ""
+
+msgid "Weekly email summary"
+msgstr ""
+
+msgid "Total logged"
+msgstr ""
+
+msgid "Delivered (SNS)"
+msgstr ""
+
+msgid "Via fallback"
+msgstr ""
+
+msgid "Bounces"
+msgstr ""
+
+msgid "Complaints"
+msgstr ""
+
+msgid "By connection"
+msgstr ""
+
+msgid "Connection"
+msgstr ""
+
+msgid "Open KoraSMTP for Amazon SES"
+msgstr ""
+
+msgid "(in memory)"
+msgstr ""
+
+msgid "Handled by another plugin (pre_wp_mail)."
+msgstr ""
+
+msgid "Not sent: all recipients are on the suppression list (%s)."
+msgstr ""
+
+msgid "Simulation mode is on: the email was not sent."
+msgstr ""
+
+msgid "Sent with PHP mail() (no SES connection is ready)."
+msgstr ""
+
+msgid "Skipped by suppression: %s"
+msgstr ""
+
+msgid "Unknown error"
+msgstr ""
+
+msgid "Log entry not found."
+msgstr ""
+
+msgid "The content of this email was not stored, so it cannot be resent."
+msgstr ""
+
+msgid "Sent with PHP mail() (fallback)."
+msgstr ""
+
+msgid "Sent with the fallback connection “%s”."
+msgstr ""
+
+msgid "Enter the Secret Access Key and a valid region."
+msgstr ""
+
+msgid "Invalid recipient email."
+msgstr ""
+
+msgid "Test email"
+msgstr ""
+
+msgid "This is a test alert. No email has failed."
+msgstr ""
+
+msgid "No alert channels are configured."
+msgstr ""
+
+msgid "Added manually"
+msgstr ""
+
+msgid "The SMTP username or password is missing."
+msgstr ""
+
+msgid "The Access Key or Secret Key is missing."
+msgstr ""
+
+msgid "API OK. Quota: %1$s emails/24 h, %2$s/sec, %3$s."
+msgstr ""
+
+msgid "production"
+msgstr ""
+
+msgid "sandbox"
+msgstr ""
+
+msgid "Connection not found."
+msgstr ""
+
+msgid "“%s” is not a valid email."
+msgstr ""
+
+msgid "The main sender already belongs to this connection."
+msgstr ""
+
+msgid "“%s” already belongs to another connection."
+msgstr ""
+
+msgid "“%1$s” does not belong to any verified identity in SES (%2$s)."
+msgstr ""
+
+msgid "Enter a valid email or domain."
+msgstr ""
+
+msgid "Add a connection before sending a test."
+msgstr ""
+
+msgid "Enter a valid recipient email."
+msgstr ""
+
+msgid "KoraSMTP for Amazon SES test email"
+msgstr ""
+
+msgid "This connection has no IAM keys (Access Key / Secret Key). Add them when editing the connection to use the API."
+msgstr ""
+
+msgid "Could not connect to %1$s:%2$d. %3$s Check that your host allows outgoing connections on that port."
+msgstr ""
+
+msgid "The server rejected the EHLO greeting."
+msgstr ""
+
+msgid "Could not start STARTTLS. Try SSL on port 465."
+msgstr ""
+
+msgid "Authentication rejected by SES: %1$s Check the SMTP username/password and that they belong to the %2$s region."
+msgstr ""
+
+msgid "Connected and authenticated successfully with %1$s:%2$d."
+msgstr ""
+
+msgid "Please check the highlighted fields."
+msgstr ""
+
+msgid "Unknown section."
+msgstr ""
+
+msgid "Invalid connection."
+msgstr ""
+
+msgid "The fallback connection must be different from the default one."
+msgstr ""
+
+msgid "Invalid email."
+msgstr ""
+
+msgid "Invalid URL."
+msgstr ""
+
+msgid "Enter the bot token and the chat ID."
+msgstr ""
+
+msgid "Enter the application token and the user key."
+msgstr ""
+
+msgid "Invalid sending method."
+msgstr ""
+
+msgid "Invalid region."
+msgstr ""
+
+msgid "Enter a valid sender email."
+msgstr ""
+
+msgid "This email already belongs to another connection."
+msgstr ""
+
+msgid "Only letters, numbers, hyphens and underscores (max. 64)."
+msgstr ""
+
+msgid "SES accepts ports 25, 465, 587, 2465 or 2587."
+msgstr ""
+
+msgid "The SMTP username is required."
+msgstr ""
+
+msgid "The SMTP password is required."
+msgstr ""
+
+msgid "Invalid Access Key ID."
+msgstr ""
+
+msgid "The Secret Access Key is required."
+msgstr ""
+
+msgid "Could not confirm the SNS subscription."
+msgstr ""
+
+msgid "Your Amazon SES connection works!"
+msgstr ""
+
+msgid "This test email was sent from %s using Amazon SES. If you are reading it, WordPress can now deliver its emails reliably."
+msgstr ""
+
+msgid "Method"
+msgstr ""
+
+msgid "Region"
+msgstr ""
+
+msgid "Date"
+msgstr ""
+
+msgid "Hello!\n\nThis is a test email sent from %1$s through Amazon SES.\n\nIf you are reading it, your setup is working correctly.\n\nConnection: %2$s\nDate: %3$s\n\n— KoraSMTP for Amazon SES (WordPress)"
+msgstr ""
+
+msgid "Sends WordPress emails through Amazon SES (SMTP or API): multiple connections with sender routing and fallback, email logs, dashboard, identities, alerts and SNS bounces/complaints."
+msgstr ""
+
+msgid "Copied to clipboard"
+msgstr ""
+
+msgctxt "status"
+msgid "Pending"
+msgstr ""
+
+msgctxt "status"
+msgid "Sent"
+msgstr ""
+
+msgctxt "status"
+msgid "Failed"
+msgstr ""
+
+msgctxt "status"
+msgid "Sent (fallback)"
+msgstr ""
+
+msgctxt "status"
+msgid "Simulated"
+msgstr ""
+
+msgctxt "status"
+msgid "Suppressed"
+msgstr ""
+
+msgctxt "status"
+msgid "Delivered"
+msgstr ""
+
+msgctxt "status"
+msgid "Bounced"
+msgstr ""
+
+msgctxt "status"
+msgid "Complaint"
+msgstr ""
+
+msgid "Close"
+msgstr ""
+
+msgid "Cancel"
+msgstr ""
+
+msgid "Confirm"
+msgstr ""
+
+msgid "(optional)"
+msgstr ""
+
+msgid "Settings saved"
+msgstr ""
+
+msgid "Copy"
+msgstr ""
+
+msgid "Dashboard"
+msgstr ""
+
+msgid "Send test"
+msgstr ""
+
+msgid "Alerts"
+msgstr ""
+
+msgid "Documentation"
+msgstr ""
+
+msgid "No connections"
+msgstr ""
+
+msgid "Incomplete connection"
+msgstr ""
+
+msgid "Disabled"
+msgstr ""
+
+msgid "Simulation"
+msgstr ""
+
+msgid "%d connection with errors"
+msgstr ""
+
+msgid "%d connections with errors"
+msgstr ""
+
+msgid "SES active · %d connection"
+msgstr ""
+
+msgid "SES active · %d connections"
+msgstr ""
+
+msgid "Toggle theme"
+msgstr ""
+
+msgid "Good morning"
+msgstr ""
+
+msgid "Good afternoon"
+msgstr ""
+
+msgid "Good evening"
+msgstr ""
+
+msgid "Getting started"
+msgstr ""
+
+msgid "Complete these steps to send your WordPress emails through Amazon SES."
+msgstr ""
+
+msgid "Add connection"
+msgstr ""
+
+msgid "Verify your domain or email in Amazon SES"
+msgstr ""
+
+msgid "AWS Console → SES → Identities. Add the DKIM records to your DNS."
+msgstr ""
+
+msgid "Create a connection"
+msgstr ""
+
+msgid "SMTP with your SES SMTP credentials, or API with an IAM key."
+msgstr ""
+
+msgid "Complete the default connection"
+msgstr ""
+
+msgid "Credentials and a verified sender email."
+msgstr ""
+
+msgid "Send a test email"
+msgstr ""
+
+msgid "From the “Send test” tab."
+msgstr ""
+
+msgid "Simulation mode is on."
+msgstr ""
+
+msgid "Emails are logged but not sent."
+msgstr ""
+
+msgid "Sending through SES is disabled."
+msgstr ""
+
+msgid "WordPress is using PHP mail()."
+msgstr ""
+
+msgid "Enable"
+msgstr ""
+
+msgid "Email logging is disabled, so statistics are not updated."
+msgstr ""
+
+msgid "Enable logging"
+msgstr ""
+
+msgid "The connection “%s” needs attention."
+msgstr ""
+
+msgid "Last error (%s):"
+msgstr ""
+
+msgid "Review"
+msgstr ""
+
+msgid "Here is how email sending is going on %s."
+msgstr ""
+
+msgid "Default"
+msgstr ""
+
+msgid "Fallback"
+msgstr ""
+
+msgid "None"
+msgstr ""
+
+msgid "Sender"
+msgstr ""
+
+msgid "Last %1$d days · %2$s%% success"
+msgstr ""
+
+msgid "%1$s errors · %2$s bounces · %3$s complaints"
+msgstr ""
+
+msgid "%1$s failed today · %2$s in total"
+msgstr ""
+
+msgid "Active connections"
+msgstr ""
+
+msgid "%1$s senders · %2$s suppressed"
+msgstr ""
+
+msgid "Sending activity"
+msgstr ""
+
+msgid "Lines"
+msgstr ""
+
+msgid "Bars"
+msgstr ""
+
+msgid "Amazon SES account"
+msgstr ""
+
+msgid "Activity by day and hour"
+msgstr ""
+
+msgid "When your site sends emails (last %d days, site time)."
+msgstr ""
+
+msgid "Recent activity"
+msgstr ""
+
+msgid "View all"
+msgstr ""
+
+msgid "No emails yet"
+msgstr ""
+
+msgid "When WordPress sends an email, it will show up here."
+msgstr ""
+
+msgid "%d days"
+msgstr ""
+
+msgid "Email sources"
+msgstr ""
+
+msgid "No data yet."
+msgstr ""
+
+msgid "Theme:"
+msgstr ""
+
+msgid "Mon"
+msgstr ""
+
+msgid "Tue"
+msgstr ""
+
+msgid "Wed"
+msgstr ""
+
+msgid "Thu"
+msgstr ""
+
+msgid "Fri"
+msgstr ""
+
+msgid "Sat"
+msgstr ""
+
+msgid "Sun"
+msgstr ""
+
+msgid "%d email"
+msgstr ""
+
+msgid "%d emails"
+msgstr ""
+
+msgid "Less"
+msgstr ""
+
+msgid "More"
+msgstr ""
+
+msgid "Add IAM keys to a connection (required for API connections) to see your daily quota, maximum send rate and whether your account is still in the sandbox."
+msgstr ""
+
+msgid "Add IAM keys"
+msgstr ""
+
+msgid "Sent in the last 24 h"
+msgstr ""
+
+msgid "Maximum send rate"
+msgstr ""
+
+msgid "%s emails/sec"
+msgstr ""
+
+msgid "Access"
+msgstr ""
+
+msgid "Production"
+msgstr ""
+
+msgid "Sending"
+msgstr ""
+
+msgid "Paused"
+msgstr ""
+
+msgid "Enabled"
+msgstr ""
+
+msgid "Status"
+msgstr ""
+
+msgid "Your account is in the <strong>sandbox</strong>: you can only send to verified addresses."
+msgstr ""
+
+msgid "Request production access"
+msgstr ""
+
+msgid "Increase sending limits"
+msgstr ""
+
+msgid "Review IAM keys"
+msgstr ""
+
+msgid "Sent and failed emails per day"
+msgstr ""
+
+msgid "Connections"
+msgstr ""
+
+msgid "General & logging"
+msgstr ""
+
+msgid "Tools"
+msgstr ""
+
+msgid "Manage your Amazon SES connections and how the plugin behaves."
+msgstr ""
+
+msgid "Incomplete"
+msgstr ""
+
+msgid "Needs attention"
+msgstr ""
+
+msgid "No sender"
+msgstr ""
+
+msgid "+%d sender"
+msgstr ""
+
+msgid "+%d senders"
+msgstr ""
+
+msgid "Edit"
+msgstr ""
+
+msgid "Senders"
+msgstr ""
+
+msgid "Test"
+msgstr ""
+
+msgid "Delete"
+msgstr ""
+
+msgid "Each connection sends through SMTP or the SES API with its own sender."
+msgstr ""
+
+msgid "No connections yet"
+msgstr ""
+
+msgid "Create your first Amazon SES connection to start sending."
+msgstr ""
+
+msgid "Routing"
+msgstr ""
+
+msgid "How the plugin picks the connection for each email."
+msgstr ""
+
+msgid "Default connection"
+msgstr ""
+
+msgid "Used when the email sender (From) does not match any connection."
+msgstr ""
+
+msgid "Fallback connection"
+msgstr ""
+
+msgid "Server PHP mail()"
+msgstr ""
+
+msgid "If the chosen connection fails, the email is retried here automatically."
+msgstr ""
+
+msgid "If the From of an email matches the main sender or an additional sender of a connection, it is sent through that connection. If it matches none, the default connection is used (applying its “Force sender email”)."
+msgstr ""
+
+msgid "Save routing"
+msgstr ""
+
+msgid "Delete connection"
+msgstr ""
+
+msgid "Delete the connection “%s”? Emails from its senders will go through the default connection."
+msgstr ""
+
+msgid "Connection deleted"
+msgstr ""
+
+msgid "Connection successful"
+msgstr ""
+
+msgid "The test failed"
+msgstr ""
+
+msgid "Transcript (%s ms)"
+msgstr ""
+
+msgid "Additional senders"
+msgstr ""
+
+msgid "Emails sent from these addresses will go out through this connection."
+msgstr ""
+
+msgid "SES is checked to make sure they belong to a verified identity."
+msgstr ""
+
+msgid "Add IAM keys to the connection to validate that they are verified in SES."
+msgstr ""
+
+msgid "Main sender"
+msgstr ""
+
+msgid "new"
+msgstr ""
+
+msgid "yourdomain.com"
+msgstr ""
+
+msgid "Add"
+msgstr ""
+
+msgid "Save senders"
+msgstr ""
+
+msgid "Remove"
+msgstr ""
+
+msgid "None yet."
+msgstr ""
+
+msgid "Verified domains:"
+msgstr ""
+
+msgid "Invalid email"
+msgstr ""
+
+msgid "Senders saved"
+msgstr ""
+
+msgid "587 — STARTTLS (recommended)"
+msgstr ""
+
+msgid "465 — Implicit SSL/TLS"
+msgstr ""
+
+msgid "2465 — Implicit SSL/TLS"
+msgstr ""
+
+msgid "25 — STARTTLS (often blocked)"
+msgstr ""
+
+msgid "Sending method"
+msgstr ""
+
+msgid "Credentials"
+msgstr ""
+
+msgid "Advanced"
+msgstr ""
+
+msgid "New Amazon SES connection"
+msgstr ""
+
+msgid "Edit connection"
+msgstr ""
+
+msgid "Follow the steps to connect WordPress to Amazon SES."
+msgstr ""
+
+msgid "Back to connections"
+msgstr ""
+
+msgid "Choose how WordPress will talk to Amazon SES."
+msgstr ""
+
+msgid "Amazon SES SMTP"
+msgstr ""
+
+msgid "Uses the SMTP credentials from the SES console. Ports 587/465/2587/2465."
+msgstr ""
+
+msgid "Amazon SES API (HTTPS)"
+msgstr ""
+
+msgid "Sends through the v2 API on port 443. Ideal if your host blocks SMTP. Requires IAM keys."
+msgstr ""
+
+msgid "Connection name"
+msgstr ""
+
+msgid "e.g. SES production"
+msgstr ""
+
+msgid "Only used to identify it inside the plugin."
+msgstr ""
+
+msgid "Where to store the credentials"
+msgstr ""
+
+msgid "Database"
+msgstr ""
+
+msgid "Encrypted with AES-256 using the keys in your wp-config."
+msgstr ""
+
+msgid "wp-config.php file"
+msgstr ""
+
+msgid "More secure: they are never stored in the database."
+msgstr ""
+
+msgid "AWS region"
+msgstr ""
+
+msgid "The region where you verified your identities and created the credentials."
+msgstr ""
+
+msgid "SMTP server"
+msgstr ""
+
+msgid "Reset to the region server"
+msgstr ""
+
+msgid "Filled in from the region. You can change it (e.g. FIPS or VPC endpoints)."
+msgstr ""
+
+msgid "Port"
+msgstr ""
+
+msgid "Encryption"
+msgstr ""
+
+msgid "Implicit SSL/TLS"
+msgstr ""
+
+msgid "None (not recommended)"
+msgstr ""
+
+msgid "SMTP username"
+msgstr ""
+
+msgid "SMTP password"
+msgstr ""
+
+msgid "•••••••••••• (saved)"
+msgstr ""
+
+msgid "SES SMTP password"
+msgstr ""
+
+msgid "Stored encrypted and never shown again."
+msgstr ""
+
+msgid "OpenSSL is not available: it will be stored encoded, not encrypted."
+msgstr ""
+
+msgid "Add these constants to <code>wp-config.php</code> (above “That's all, stop editing!”). All connections in wp-config mode share these constants."
+msgstr ""
+
+msgid "Test credentials"
+msgstr ""
+
+msgid "SES only accepts senders from verified domains or emails."
+msgstr ""
+
+msgid "Sender email (From)"
+msgstr ""
+
+msgid "hello@yourdomain.com"
+msgstr ""
+
+msgid "Sender name"
+msgstr ""
+
+msgid "Reply to (Reply-To)"
+msgstr ""
+
+msgid "Only when the email does not have its own Reply-To."
+msgstr ""
+
+msgid "Force sender email (recommended)"
+msgstr ""
+
+msgid "If a plugin uses a From that does not belong to this connection, it is replaced with the sender above. Prevents SES rejections."
+msgstr ""
+
+msgid "Force sender name"
+msgstr ""
+
+msgid "Always use the name above."
+msgstr ""
+
+msgid "Use the sender as Return-Path"
+msgstr ""
+
+msgid "Bounces return to the sender address (SMTP only)."
+msgstr ""
+
+msgid "Advanced options"
+msgstr ""
+
+msgid "Optional."
+msgstr ""
+
+msgid "Required to publish events (deliveries, opens, clicks) to SNS, CloudWatch or Firehose."
+msgstr ""
+
+msgid "SMTP timeout (seconds)"
+msgstr ""
+
+msgid "Message tags"
+msgstr ""
+
+msgid "One per line: <code>name=value</code>."
+msgstr ""
+
+msgid "Previous"
+msgstr ""
+
+msgid "Next"
+msgstr ""
+
+msgid "Create connection"
+msgstr ""
+
+msgid "Save changes"
+msgstr ""
+
+msgid "IAM keys (required)"
+msgstr ""
+
+msgid "IAM keys (optional)"
+msgstr ""
+
+msgid "The IAM user needs <code>ses:SendEmail</code> and <code>ses:SendRawEmail</code>. Add <code>ses:GetAccount</code> and <code>ses:ListEmailIdentities</code> to see quota and identities."
+msgstr ""
+
+msgid "With them you can see the quota and sandbox status, manage identities and validate senders. Policy in <a href=\"#/settings/tools\">Tools</a>."
+msgstr ""
+
+msgid "Enter the SMTP username and password."
+msgstr ""
+
+msgid "Enter the Access Key and the Secret Key."
+msgstr ""
+
+msgid "Connection created"
+msgstr ""
+
+msgid "Connection saved"
+msgstr ""
+
+msgid "Connection details"
+msgstr ""
+
+msgid "SES API v2 (HTTPS)"
+msgstr ""
+
+msgid "Server"
+msgstr ""
+
+msgid "Database (encrypted)"
+msgstr ""
+
+msgid "IAM keys"
+msgstr ""
+
+msgid "Configured"
+msgstr ""
+
+msgid "Force sender"
+msgstr ""
+
+msgid "Yes"
+msgstr ""
+
+msgid "Force name"
+msgstr ""
+
+msgid "Valid senders"
+msgstr ""
+
+msgid "Manage additional senders"
+msgstr ""
+
+msgid "Last 30 days"
+msgstr ""
+
+msgid "Sending quota"
+msgstr ""
+
+msgid "Refresh"
+msgstr ""
+
+msgid "Add IAM keys to this connection to see the quota and sandbox status and to manage identities."
+msgstr ""
+
+msgid "Verified identities (%s)"
+msgstr ""
+
+msgid "Domains and emails this account can send from."
+msgstr ""
+
+msgid "yourdomain.com or hello@yourdomain.com"
+msgstr ""
+
+msgid "Verify"
+msgstr ""
+
+msgid "View its emails in the log"
+msgstr ""
+
+msgid "No identities"
+msgstr ""
+
+msgid "Verify your domain to start sending."
+msgstr ""
+
+msgid "Identity"
+msgstr ""
+
+msgid "Type"
+msgstr ""
+
+msgid "Verification"
+msgstr ""
+
+msgctxt "identity"
+msgid "Verified"
+msgstr ""
+
+msgctxt "identity"
+msgid "Pending"
+msgstr ""
+
+msgctxt "identity"
+msgid "Failed"
+msgstr ""
+
+msgctxt "identity"
+msgid "Temporary failure"
+msgstr ""
+
+msgctxt "identity"
+msgid "Not started"
+msgstr ""
+
+msgid "Domain"
+msgstr ""
+
+msgid "DNS records"
+msgstr ""
+
+msgid "AWS will send a verification email to %s. Open the link you receive."
+msgstr ""
+
+msgid "DNS records for %s"
+msgstr ""
+
+msgid "Delete identity"
+msgstr ""
+
+msgid "Delete “%s” from Amazon SES? You will not be able to send from it until you verify it again."
+msgstr ""
+
+msgid "Identity deleted"
+msgstr ""
+
+msgid "DKIM status: %s."
+msgstr ""
+
+msgid "The domain is ready to send."
+msgstr ""
+
+msgid "Add these CNAME records to your DNS. Verification can take up to 72 hours."
+msgstr ""
+
+msgid "Name"
+msgstr ""
+
+msgid "Value"
+msgstr ""
+
+msgid "Click a value to copy it."
+msgstr ""
+
+msgid "Also recommended:"
+msgstr ""
+
+msgid "MAIL FROM domain:"
+msgstr ""
+
+msgid "Never (keep forever)"
+msgstr ""
+
+msgid "7 days"
+msgstr ""
+
+msgid "14 days"
+msgstr ""
+
+msgid "30 days"
+msgstr ""
+
+msgid "60 days"
+msgstr ""
+
+msgid "90 days"
+msgstr ""
+
+msgid "6 months"
+msgstr ""
+
+msgid "1 year"
+msgstr ""
+
+msgid "2 years"
+msgstr ""
+
+msgid "Send WordPress emails through Amazon SES"
+msgstr ""
+
+msgid "When disabled, WordPress goes back to PHP mail() without deactivating the plugin."
+msgstr ""
+
+msgid "Email simulation"
+msgstr ""
+
+msgid "No email leaves the site; they are only logged. Ideal for development or staging."
+msgstr ""
+
+msgid "Automatic plain-text version"
+msgstr ""
+
+msgid "Adds a text alternative to HTML emails that lack one. Improves deliverability."
+msgstr ""
+
+msgid "Dashboard widget"
+msgstr ""
+
+msgid "Sending summary on the admin dashboard."
+msgstr ""
+
+msgid "Log emails"
+msgstr ""
+
+msgid "Stores every email so you can review, search and resend it."
+msgstr ""
+
+msgid "Store the email content"
+msgstr ""
+
+msgid "Required for preview and resending. Turn it off if your emails contain sensitive data."
+msgstr ""
+
+msgid "Delete logs after"
+msgstr ""
+
+msgid "They are cleaned up automatically once a day."
+msgstr ""
+
+msgid "Interface theme"
+msgstr ""
+
+msgid "System default"
+msgstr ""
+
+msgid "Light"
+msgstr ""
+
+msgid "Dark"
+msgstr ""
+
+msgid "Only for your browser."
+msgstr ""
+
+msgid "Save settings"
+msgstr ""
+
+msgid "Generate an SMTP password from an IAM key"
+msgstr ""
+
+msgid "Converts the Secret Access Key of an IAM user (with <code>ses:SendRawEmail</code>) into an SES SMTP password. It is calculated on your server and never stored."
+msgstr ""
+
+msgid "Access Key ID (will be the SMTP username)"
+msgstr ""
+
+msgid "Generate password"
+msgstr ""
+
+msgid "Recommended IAM policy"
+msgstr ""
+
+msgid "Permissions to send through the API and use quota and identities."
+msgstr ""
+
+msgid "wp-config.php constants"
+msgstr ""
+
+msgid "System information"
+msgstr ""
+
+msgid "Plugin version"
+msgstr ""
+
+msgid "OpenSSL (encryption)"
+msgstr ""
+
+msgid "Available"
+msgstr ""
+
+msgid "Not available"
+msgstr ""
+
+msgid "SNS endpoint"
+msgstr ""
+
+msgid "SMTP password for %s:"
+msgstr ""
+
+msgid "Create an SMTP connection with these credentials"
+msgstr ""
+
+msgid "Send test email"
+msgstr ""
+
+msgid "Check that WordPress delivers correctly through Amazon SES."
+msgstr ""
+
+msgid "First, <a href=\"#/settings/new\">add a connection</a>."
+msgstr ""
+
+msgid "New test email"
+msgstr ""
+
+msgid "Automatic (by sender)"
+msgstr ""
+
+msgid "From"
+msgstr ""
+
+msgid "Pick a sender from your connections or type another one."
+msgstr ""
+
+msgid "Send to"
+msgstr ""
+
+msgid "Subject"
+msgstr ""
+
+msgid "Format"
+msgstr ""
+
+msgid "Designed template"
+msgstr ""
+
+msgid "Plain text"
+msgstr ""
+
+msgid "No formatting"
+msgstr ""
+
+msgid "Simulation is on, but test emails are still sent."
+msgstr ""
+
+msgid "Result"
+msgstr ""
+
+msgid "Waiting to send"
+msgstr ""
+
+msgid "The Amazon SES response and the full transcript will appear here."
+msgstr ""
+
+msgid "Sending…"
+msgstr ""
+
+msgid "Email sent!"
+msgstr ""
+
+msgid "Check the inbox of %s (and the spam folder)."
+msgstr ""
+
+msgid "Connection:"
+msgstr ""
+
+msgid "Could not send."
+msgstr ""
+
+msgid "Transcript"
+msgstr ""
+
+msgid "View in logs"
+msgstr ""
+
+msgid "Every email WordPress has sent. Click one to see its content."
+msgstr ""
+
+msgid "Delete all"
+msgstr ""
+
+msgid "Search by subject, recipient, sender or Message-ID"
+msgstr ""
+
+msgid "All statuses"
+msgstr ""
+
+msgid "All connections"
+msgstr ""
+
+msgid "Any date"
+msgstr ""
+
+msgid "Last 90 days"
+msgstr ""
+
+msgid "Custom…"
+msgstr ""
+
+msgid "To date"
+msgstr ""
+
+msgid "Resend"
+msgstr ""
+
+msgid "Delete logs"
+msgstr ""
+
+msgid "Delete %d log entry? This cannot be undone."
+msgstr ""
+
+msgid "Delete %d log entries? This cannot be undone."
+msgstr ""
+
+msgid "%d log entry deleted"
+msgstr ""
+
+msgid "%d log entries deleted"
+msgstr ""
+
+msgid "Clear the whole log"
+msgstr ""
+
+msgid "Delete all logged emails? This cannot be undone."
+msgstr ""
+
+msgid "Log cleared"
+msgstr ""
+
+msgid "%d email selected"
+msgstr ""
+
+msgid "%d emails selected"
+msgstr ""
+
+msgid "Resend %d emails"
+msgstr ""
+
+msgid "Resend email"
+msgstr ""
+
+msgid "Original recipient(s)"
+msgstr ""
+
+msgid "The existing log entry is updated."
+msgstr ""
+
+msgid "My email"
+msgstr ""
+
+msgid "Another address"
+msgstr ""
+
+msgid "A new copy is sent."
+msgstr ""
+
+msgid "person@example.com"
+msgstr ""
+
+msgid "Attachments are only included if the files still exist on the server."
+msgstr ""
+
+msgid "%d email resent"
+msgstr ""
+
+msgid "%d emails resent"
+msgstr ""
+
+msgid "%d failure"
+msgstr ""
+
+msgid "%d failures"
+msgstr ""
+
+msgid "No emails"
+msgstr ""
+
+msgid "No emails match the filters."
+msgstr ""
+
+msgid "When WordPress sends emails, they will show up here."
+msgstr ""
+
+msgid "Select all"
+msgstr ""
+
+msgid "To"
+msgstr ""
+
+msgid "Select"
+msgstr ""
+
+msgid "Attachments"
+msgstr ""
+
+msgid "Resends"
+msgstr ""
+
+msgid "View"
+msgstr ""
+
+msgid "Showing %1$s–%2$s of %3$s"
+msgstr ""
+
+msgid "Loading…"
+msgstr ""
+
+msgid "Preview"
+msgstr ""
+
+msgid "Details"
+msgstr ""
+
+msgid "Headers"
+msgstr ""
+
+msgid "Source code"
+msgstr ""
+
+msgid "SES response"
+msgstr ""
+
+msgid "Attachments (%d)"
+msgstr ""
+
+msgid "The content of this email was not stored (the “Store the email content” option is off)."
+msgstr ""
+
+msgid "SES Message-ID"
+msgstr ""
+
+msgid "Source"
+msgstr ""
+
+msgid "Created"
+msgstr ""
+
+msgid "Updated"
+msgstr ""
+
+msgid "No custom headers."
+msgstr ""
+
+msgid "Log entry deleted"
+msgstr ""
+
+msgid "Sent with PHP mail() so it arrives even when SES is failing."
+msgstr ""
+
+msgid "Message to a channel through an Incoming Webhook."
+msgstr ""
+
+msgid "Incoming Webhook URL"
+msgstr ""
+
+msgid "How to create a Slack webhook"
+msgstr ""
+
+msgid "Message to a channel on your Discord server."
+msgstr ""
+
+msgid "Discord webhook URL"
+msgstr ""
+
+msgid "Channel settings → Integrations → Webhooks → New webhook."
+msgstr ""
+
+msgid "Message from your own bot to a chat, group or channel."
+msgstr ""
+
+msgid "Bot token"
+msgstr ""
+
+msgid "Create it with"
+msgstr ""
+
+msgid "Detect"
+msgstr ""
+
+msgid "Send any message to your bot and click “Detect”."
+msgstr ""
+
+msgid "Push notification on your phone."
+msgstr ""
+
+msgid "Application API token"
+msgstr ""
+
+msgid "Create an application on Pushover"
+msgstr ""
+
+msgid "POST with the failure details to Zapier, Make, n8n or your own URL."
+msgstr ""
+
+msgid "Monday"
+msgstr ""
+
+msgid "Tuesday"
+msgstr ""
+
+msgid "Wednesday"
+msgstr ""
+
+msgid "Thursday"
+msgstr ""
+
+msgid "Friday"
+msgstr ""
+
+msgid "Saturday"
+msgstr ""
+
+msgid "Sunday"
+msgstr ""
+
+msgid "Alerts & notifications"
+msgstr ""
+
+msgid "Find out when an email fails and protect your SES reputation by handling bounces and complaints."
+msgstr ""
+
+msgid "Failure alerts"
+msgstr ""
+
+msgid "Get notified as soon as an email cannot be handed over to Amazon SES."
+msgstr ""
+
+msgid "Notify me when an email fails"
+msgstr ""
+
+msgid "At most one alert every"
+msgstr ""
+
+msgid "No limit"
+msgstr ""
+
+msgid "15 minutes"
+msgstr ""
+
+msgid "1 hour"
+msgstr ""
+
+msgid "6 hours"
+msgstr ""
+
+msgid "24 hours"
+msgstr ""
+
+msgid "Failures that happen in the meantime are summarized in the next alert."
+msgstr ""
+
+msgid "Notification channels"
+msgstr ""
+
+msgid "Enable one or more."
+msgstr ""
+
+msgid "Sending summary"
+msgstr ""
+
+msgid "An email with your sending statistics."
+msgstr ""
+
+msgid "Email a summary"
+msgstr ""
+
+msgid "Sent to the address of the “Email” channel."
+msgstr ""
+
+msgid "Frequency"
+msgstr ""
+
+msgid "Daily"
+msgstr ""
+
+msgid "Weekly"
+msgstr ""
+
+msgid "Day of the week"
+msgstr ""
+
+msgid "Send now"
+msgstr ""
+
+msgid "Save alerts"
+msgstr ""
+
+msgid "Bounces & complaints (Amazon SNS)"
+msgstr ""
+
+msgid "Receive SES events in real time, mark emails as delivered or bounced and suppress problematic addresses."
+msgstr ""
+
+msgid "Enable the SNS notification endpoint"
+msgstr ""
+
+msgid "Endpoint URL (HTTPS)"
+msgstr ""
+
+msgid "It contains a secret token."
+msgstr ""
+
+msgid "Regenerate token"
+msgstr ""
+
+msgid "Suppress hard bounces and complaints"
+msgstr ""
+
+msgid "Also suppress soft bounces"
+msgstr ""
+
+msgid "Mailbox full, server down… Usually not recommended."
+msgstr ""
+
+msgid "Do not send to suppressed addresses"
+msgstr ""
+
+msgid "They are removed from the recipients and the email is logged as “Suppressed”."
+msgstr ""
+
+msgid "Mark emails as “Delivered”"
+msgstr ""
+
+msgid "Requires subscribing to Delivery events as well."
+msgstr ""
+
+msgid "How to set it up in AWS"
+msgstr ""
+
+msgid "Create an SNS topic"
+msgstr ""
+
+msgid "AWS Console → SNS → Topics → Create topic (Standard), in the same region as SES."
+msgstr ""
+
+msgid "Subscribe this endpoint"
+msgstr ""
+
+msgid "Create subscription → Protocol <strong>HTTPS</strong> → paste the URL. The plugin confirms the subscription automatically."
+msgstr ""
+
+msgid "Connect SES to the topic"
+msgstr ""
+
+msgid "SES → Identities → your domain → Notifications: assign the topic to <em>Bounce</em>, <em>Complaint</em> and (optionally) <em>Delivery</em>. Or use a Configuration Set with an SNS destination."
+msgstr ""
+
+msgid "Save"
+msgstr ""
+
+msgid "Latest SNS events"
+msgstr ""
+
+msgid "Suppression list"
+msgstr ""
+
+msgid "Addresses this site will not send emails to."
+msgstr ""
+
+msgid "Search email"
+msgstr ""
+
+msgid "email@example.com"
+msgstr ""
+
+msgid "Test sent to %s"
+msgstr ""
+
+msgid "Could not send to %s. Check the details."
+msgstr ""
+
+msgid "Enter the bot token first"
+msgstr ""
+
+msgid "No recent messages. Write something to your bot (or add it to the group) and try again."
+msgstr ""
+
+msgid "Chat detected: %s"
+msgstr ""
+
+msgid "Choose the chat"
+msgstr ""
+
+msgid "Use"
+msgstr ""
+
+msgid "Summary sent"
+msgstr ""
+
+msgid "Could not send the summary (check the address of the “Email” channel)"
+msgstr ""
+
+msgid "The current URL will stop working and you will have to update the subscription in SNS."
+msgstr ""
+
+msgid "Regenerate"
+msgstr ""
+
+msgid "Token regenerated"
+msgstr ""
+
+msgid "No events"
+msgstr ""
+
+msgid "No SNS notification has been received yet."
+msgstr ""
+
+msgid "Bounce"
+msgstr ""
+
+msgid "Complaint"
+msgstr ""
+
+msgid "Delivery"
+msgstr ""
+
+msgid "Subscription"
+msgstr ""
+
+msgid "The list is empty"
+msgstr ""
+
+msgid "Addresses that bounce or complain will show up here."
+msgstr ""
+
+msgid "Soft bounce"
+msgstr ""
+
+msgid "Reason"
+msgstr ""
+
+msgid "Address added"
+msgstr ""
+
+msgid "Address removed from the list"
+msgstr ""
+
+msgid "SMTP or API?"
+msgstr ""
+
+msgid "Both send through Amazon SES with the same deliverability. <strong>SMTP</strong> uses the SMTP credentials from the SES console (ports 587/465/2587/2465). <strong>API</strong> uses an IAM key and port 443, so it works even if your host blocks SMTP. You can have connections of both types."
+msgstr ""
+
+msgid "How is the connection for each email chosen?"
+msgstr ""
+
+msgid "By the sender (From). If it matches the main sender or an additional sender of a connection, that connection is used. Otherwise the default connection is used, which forces its own sender when “Force sender email” is on."
+msgstr ""
+
+msgid "What does the fallback connection do?"
+msgstr ""
+
+msgid "If the chosen connection fails (authentication error, quota exceeded, timeout…), the same email is retried right away with the fallback connection (another SES account/region or PHP mail()). The plugin that sent the email gets “sent” and the log marks it as “Sent (fallback)”."
+msgstr ""
+
+msgid "The SMTP credentials are not valid for that region. SMTP passwords are different in each region: generate new ones in the chosen region or change the region."
+msgstr ""
+
+msgid "The sender is not verified, or your account is in the sandbox and the recipient is not verified either. Use a sender from your verified domain and request production access."
+msgstr ""
+
+msgid "Cannot connect / timeout"
+msgstr ""
+
+msgid "Many hosts block port 25 and sometimes 587. Try 2587 or 465/2465, or create an API connection (port 443)."
+msgstr ""
+
+msgid "How do I know whether an email was delivered?"
+msgstr ""
+
+msgid "SES confirms acceptance with a Message-ID, which is stored in the log. To know whether it was delivered, bounced or caused a complaint, set up SNS under Alerts."
+msgstr ""
+
+msgid "Does it work with WooCommerce, forms, etc.?"
+msgstr ""
+
+msgid "Yes. Anything that uses wp_mail(), which is practically all of WordPress."
+msgstr ""
+
+msgid "Everything you need to send WordPress emails through Amazon SES."
+msgstr ""
+
+msgid "Search the documentation"
+msgstr ""
+
+msgid "Setup guide"
+msgstr ""
+
+msgid "Verify your domain in SES"
+msgstr ""
+
+msgid "AWS Console → <strong>Amazon SES</strong> → <strong>Identities</strong> → <em>Create identity</em> → Domain. Add the 3 DKIM CNAMEs to your DNS. With IAM keys you can do it from the connection info page."
+msgstr ""
+
+msgid "Create the credentials"
+msgstr ""
+
+msgid "<strong>SMTP:</strong> SES → <em>SMTP settings</em> → <em>Create SMTP credentials</em>. <strong>API:</strong> IAM → Users → create a user with the policy from <a href=\"#/settings/tools\">Tools</a> and generate an Access Key."
+msgstr ""
+
+msgid "Create the connection"
+msgstr ""
+
+msgid "In <a href=\"#/settings/new\">Settings → Add connection</a>, follow the wizard and use “Test credentials”."
+msgstr ""
+
+msgid "Set up routing"
+msgstr ""
+
+msgid "Choose the default connection and a fallback one. Add additional senders to each connection if you send from several addresses."
+msgstr ""
+
+msgid "Leave the sandbox"
+msgstr ""
+
+msgid "New accounts can only send to verified addresses (200/day)."
+msgstr ""
+
+msgid "Send a test"
+msgstr ""
+
+msgid "From <a href=\"#/test\">Send test</a>, choosing the connection."
+msgstr ""
+
+msgid "Frequently asked questions"
+msgstr ""
+
+msgid "No results"
+msgstr ""
+
+msgid "No topic matches your search."
+msgstr ""
+
+msgid "Amazon SES ports"
+msgstr ""
+
+msgid "STARTTLS — recommended"
+msgstr ""
+
+msgid "Implicit TLS (SSL)"
+msgstr ""
+
+msgid "STARTTLS, often blocked"
+msgstr ""
+
+msgid "API (API connections)"
+msgstr ""
+
+msgid "Usual limits"
+msgstr ""
+
+msgid "200 emails/24 h, 1/sec"
+msgstr ""
+
+msgid "Maximum size"
+msgstr ""
+
+msgid "40 MB per message"
+msgstr ""
+
+msgid "Recipients"
+msgstr ""
+
+msgid "50 per message"
+msgstr ""
+
+msgid "Useful links"
+msgstr ""
+
+msgid "Amazon SES console"
+msgstr ""
+
+msgid "SES SMTP credentials"
+msgstr ""
+
+msgid "Endpoints by region"
+msgstr ""
+
+msgid "Notifications with SNS"
+msgstr ""
+
+msgid "[%s] An email failed to send"
+msgid_plural "[%s] Several emails failed to send"
+msgstr[0] ""
+msgstr[1] ""
