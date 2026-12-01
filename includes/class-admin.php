@@ -5,6 +5,9 @@ class ASES_Admin
 {
     const PAGE = 'korasmtp-for-amazon-ses';
 
+    /** WordPress.org review form (5 stars preselected). */
+    const REVIEW_URL = 'https://wordpress.org/support/plugin/korasmtp-for-amazon-ses/reviews/?filter=5#new-post';
+
     public static function init()
     {
         add_action('admin_menu', [__CLASS__, 'menu']);
@@ -145,14 +148,17 @@ class ASES_Admin
             'phpVersion'=> PHP_VERSION,
             'locale'    => str_replace('_', '-', get_user_locale()),
             'i18n'      => ASES_I18n::js_strings(),
+            'reviewUrl' => self::REVIEW_URL,
         ]);
 
+        // Only on the plugin's own page (this runs inside the page check above).
         add_filter('admin_footer_text', function () {
             return sprintf(
                 /* translators: %s: plugin version */
                 esc_html__('KoraSMTP for Amazon SES v%s · Send your WordPress emails through Amazon SES', 'korasmtp-for-amazon-ses'),
                 ASES_VERSION
-            );
+            ) . ' · <a href="' . esc_url(self::REVIEW_URL) . '" target="_blank" rel="noopener noreferrer">'
+                . esc_html__('Leave a review', 'korasmtp-for-amazon-ses') . '</a>';
         });
         add_filter('update_footer', '__return_empty_string', 99);
     }

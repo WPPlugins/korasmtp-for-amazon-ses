@@ -458,6 +458,13 @@
         return '<div class="ases-card"><div class="ases-card__head"><div><h3>' + title + '</h3>' + (desc ? '<p>' + desc + '</p>' : '') + '</div>' + (extraHead || '') + '</div>' +
             '<div class="ases-card__body">' + body + '</div>' + (foot ? '<div class="ases-card__foot">' + foot + '</div>' : '') + '</div>';
     }
+    /* Review request: shown only after a successful test email (same approach as FluentSMTP). */
+    function reviewLink(text) {
+        return '<a href="' + esc(D.reviewUrl || '') + '" target="_blank" rel="noopener noreferrer">' + text + '</a>';
+    }
+    function reviewAsk() {
+        return '<p class="ases-mt ases-mb0 ases-small ases-muted">' + __f('If you have a minute, please %s. It helps a lot!', reviewLink(__('leave a review for KoraSMTP'))) + '</p>';
+    }
     function emptyState(ic, title, text, action) {
         return '<div class="ases-empty">' + icon(ic) + '<h4>' + esc(title) + '</h4><p class="ases-mb0">' + esc(text) + '</p>' + (action ? '<div class="ases-mt">' + action + '</div>' : '') + '</div>';
     }
@@ -1271,6 +1278,7 @@
                 busy(btn, false);
                 out.innerHTML = card(__('Result'), '',
                     (r.success ? alertBox('success', '<strong>' + __('Email sent!') + '</strong> ' + __f('Check the inbox of %s (and the spam folder).', esc(d.to)) + (r.connection ? '<br>' + __('Connection:') + ' <strong>' + esc(connTitle(r.connection)) + '</strong>' : '') + (r.message_id ? '<br>Message-ID: <code>' + esc(r.message_id) + '</code>' : '')) : alertBox('danger', '<strong>' + __('Could not send.') + '</strong> ' + esc(r.error))) +
+                    (r.success ? reviewAsk() : '') +
                     (r.log && r.log.length ? '<div class="ases-mt"><p class="ases-label">' + __('Transcript') + '</p>' + transcript(r.log) + '</div>' : ''),
                     '<a class="ases-btn ases-btn--sm" href="#/logs">' + __('View in logs') + '</a>');
             }).catch(function (err) {
@@ -1697,7 +1705,8 @@
                 '<li><a href="https://console.aws.amazon.com/ses/home" target="_blank" rel="noopener">' + __('Amazon SES console') + '</a></li>' +
                 '<li><a href="https://docs.aws.amazon.com/ses/latest/dg/smtp-credentials.html" target="_blank" rel="noopener">' + __('SES SMTP credentials') + '</a></li>' +
                 '<li><a href="https://docs.aws.amazon.com/ses/latest/dg/regions.html#region-endpoints" target="_blank" rel="noopener">' + __('Endpoints by region') + '</a></li>' +
-                '<li><a href="https://docs.aws.amazon.com/ses/latest/dg/monitor-sending-activity-using-notifications.html" target="_blank" rel="noopener">' + __('Notifications with SNS') + '</a></li></ul>') +
+                '<li><a href="https://docs.aws.amazon.com/ses/latest/dg/monitor-sending-activity-using-notifications.html" target="_blank" rel="noopener">' + __('Notifications with SNS') + '</a></li>' +
+                '<li>' + reviewLink(__('Leave a review on WordPress.org')) + '</li></ul>') +
             '</div></div>';
 
         on(view, 'input', '[data-doc-search]', function (e, el) {

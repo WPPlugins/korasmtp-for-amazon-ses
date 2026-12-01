@@ -1,8 +1,8 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: KoraSMTP for Amazon SES 1.3.0\n"
+"Project-Id-Version: KoraSMTP for Amazon SES 1.3.1\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-16 00:00+0000\n"
+"POT-Creation-Date: 2026-12-01 00:00+0000\n"
 "PO-Revision-Date: 2026-11-16 00:00+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -1926,3 +1926,19 @@ msgid "[%s] An email failed to send"
 msgid_plural "[%s] Several emails failed to send"
 msgstr[0] ""
 msgstr[1] ""
+
+msgid "Leave a review"
+msgstr ""
+
+msgid "PS: if you have a minute, please"
+msgstr ""
+
+#. translators: %s: link "leave a review for KoraSMTP"
+msgid "If you have a minute, please %s. It helps a lot!"
+msgstr ""
+
+msgid "leave a review for KoraSMTP"
+msgstr ""
+
+msgid "Leave a review on WordPress.org"
+msgstr ""

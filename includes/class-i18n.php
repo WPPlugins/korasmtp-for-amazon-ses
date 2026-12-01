@@ -608,6 +608,10 @@ class ASES_I18n
             'SES SMTP credentials' => __('SES SMTP credentials', 'korasmtp-for-amazon-ses'),
             'Endpoints by region' => __('Endpoints by region', 'korasmtp-for-amazon-ses'),
             'Notifications with SNS' => __('Notifications with SNS', 'korasmtp-for-amazon-ses'),
+            /* translators: %s: link "leave a review for KoraSMTP" */
+            'If you have a minute, please %s. It helps a lot!' => __('If you have a minute, please %s. It helps a lot!', 'korasmtp-for-amazon-ses'),
+            'leave a review for KoraSMTP' => __('leave a review for KoraSMTP', 'korasmtp-for-amazon-ses'),
+            'Leave a review on WordPress.org' => __('Leave a review on WordPress.org', 'korasmtp-for-amazon-ses'),
         ];
 
         // English (or no translation loaded): nothing to send.

@@ -38,6 +38,10 @@ $ases_conn = isset($ases_conn) && $ases_conn ? $ases_conn : ASES_Settings::conne
                 <?php echo esc_html(home_url()); ?>
             </td></tr>
         </table>
+        <p style="max-width:560px;margin:16px auto 0;font-size:13px;line-height:1.5;color:#8A8D92;text-align:center;">
+            <?php esc_html_e('PS: if you have a minute, please', 'korasmtp-for-amazon-ses'); ?>
+            <a href="<?php echo esc_url(ASES_Admin::REVIEW_URL); ?>" style="color:#14B8A6;"><?php esc_html_e('leave a review for KoraSMTP', 'korasmtp-for-amazon-ses'); ?></a>.
+        </p>
     </td></tr>
 </table>
 </body>
