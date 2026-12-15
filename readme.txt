@@ -1,20 +1,33 @@
-=== KoraSMTP for Amazon SES ===
+=== KoraSMTP – Amazon SES SMTP & API Mailer with Email Logs and Bounce Tracking ===
 Contributors: slbarriosdev
-Tags: amazon ses, smtp, email, email log, transactional email
+Tags: amazon ses, aws ses, smtp, email log, email deliverability
 Requires at least: 5.9
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.3.1
+Stable tag: 1.3.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Send every WordPress email through Amazon SES (SMTP or API), with email logs, statistics, alerts and bounce handling.
+Free Amazon SES / AWS SES SMTP plugin: send WordPress emails via SMTP or API, with email logs, bounce & complaint tracking, alerts and fallback.
 
 == Description ==
 
-KoraSMTP for Amazon SES connects wp_mail() to Amazon Simple Email Service, over SMTP or the SES v2 API. You need your own Amazon Web Services account with Amazon SES set up.
+**WordPress emails not arriving, or landing in spam?** KoraSMTP sends every WordPress email through your own Amazon SES (AWS SES) account, over SMTP or the Amazon SES API, so password resets, WooCommerce orders and contact form messages reach the inbox.
 
-**Connections**
+Amazon SES is one of the cheapest and most reliable ways to send transactional email. KoraSMTP connects it to WordPress in a few minutes with a step-by-step wizard, then shows you exactly what happened to each email: sent, delivered, bounced or marked as spam.
+
+= Why KoraSMTP? =
+
+* **100% free.** Amazon SES, email logs, alerts, bounce and complaint handling, fallback and statistics are all included. There is no Pro version, no ads and no tracking.
+* **Made only for Amazon SES.** Every screen is built around SES: regions, SMTP credentials, the SES v2 API, sandbox status, sending quota, identities, DKIM and SNS notifications.
+* **Know what happened to every email.** A full email log with the SES Message-ID, delivery status from Amazon SNS, resend and an automatic suppression list for bounced addresses.
+* **Never lose an email.** A fallback connection retries a failed email right away and you get an alert by email, Slack, Discord, Telegram, Pushover or webhook.
+
+= Works with every plugin that sends email =
+
+Anything that uses wp_mail(), which is practically all of WordPress, is sent through Amazon SES: WooCommerce order emails, Contact Form 7, WPForms, Gravity Forms, Elementor forms, Fluent Forms, password resets, new user and comment notifications, membership and LMS plugins.
+
+= Connections =
 
 * Multiple Amazon SES connections, each over SMTP or the SES v2 API (HTTPS, port 443).
 * Step-by-step wizard to create connections and an info page per connection.
@@ -22,16 +35,16 @@ KoraSMTP for Amazon SES connects wp_mail() to Amazon Simple Email Service, over 
 * Default connection and fallback connection (another SES connection or PHP mail()) with transparent retry.
 * Health status per connection ("needs attention").
 
-**Sending**
+= Sending =
 
-* SMTP connection to any SES region (STARTTLS 587/2587, TLS 465/2465, 25) or to a custom endpoint (FIPS/VPC).
+* SMTP connection to any Amazon SES region (STARTTLS 587/2587, TLS 465/2465, 25) or to a custom endpoint (FIPS/VPC).
 * Credentials stored encrypted (AES-256 + HMAC) or defined in wp-config.php.
 * Forced sender email and name, Return-Path, default Reply-To.
 * Configuration Sets (X-SES-CONFIGURATION-SET) and message tags (X-SES-MESSAGE-TAGS).
 * Connection test (handshake + AUTH without sending) and test email with the full SMTP transcript.
 * Simulation mode, global on/off switch and automatic plain-text version.
 
-**Logs and dashboard**
+= Email logs and dashboard =
 
 * Every email is logged with its SES Message-ID, status, source (plugin/theme), headers, body and attachments.
 * Search, status and date filters, sandboxed HTML preview, single and bulk resend, delete.
@@ -39,28 +52,29 @@ KoraSMTP for Amazon SES connects wp_mail() to Amazon Simple Email Service, over 
 * Dashboard with sending chart, day/hour heatmap, sending per connection, recent activity and sources; WordPress dashboard widget.
 * Resend to the original recipient, to your own email or to another address.
 
-**Amazon SES account (optional, with an IAM key)**
+= Amazon SES account (optional, with an IAM key) =
 
-* Daily quota, maximum send rate, sandbox/production status.
-* List, verify and delete identities; DKIM records ready to copy.
+* Daily sending quota, maximum send rate, sandbox/production status.
+* List, verify and delete identities (domains and email addresses); DKIM records ready to copy into your DNS.
 * SMTP password generator from a Secret Access Key.
 
-**Alerts and bounces**
+= Bounces, complaints and alerts =
 
+* HTTPS endpoint for Amazon SNS with signature verification: confirms the subscription, marks emails as delivered, bounced or complaint and keeps a local suppression list, which protects your SES sender reputation.
 * Failure alerts by email, Slack, Discord, Telegram, Pushover and JSON webhook, with rate limiting.
-* Daily or weekly summary.
-* HTTPS endpoint for Amazon SNS with signature verification: confirms the subscription, marks emails as delivered/bounced/complaint and keeps a local suppression list.
+* Daily or weekly sending summary.
 
-**Languages**
+= Languages =
 
 * Fully translatable (English by default). The plugin follows the site or user language.
 
-**Other**
+= For developers =
 
 * WP-CLI: `wp ses-smtp connections|check|test|stats|prune`.
+* Credentials can be defined as constants in wp-config.php.
 * Multisite, light/dark theme, clean uninstall.
 
-**Trademarks**
+= Trademarks =
 
 KoraSMTP for Amazon SES is an independent plugin. It is not affiliated with, endorsed or sponsored by Amazon.com, Inc. or Amazon Web Services, Inc. Amazon Web Services, AWS and Amazon SES are trademarks of Amazon.com, Inc. or its affiliates.
 
@@ -77,7 +91,7 @@ The core service of the plugin: it delivers your site's emails. When WordPress s
 
 = Amazon Simple Notification Service (Amazon SNS) =
 
-Only if you enable "Bounces & complaints (SNS)". Amazon SNS posts bounce, complaint and delivery notifications to a REST endpoint of your site. To verify each notification, the plugin downloads the SNS signing certificate from `sns.<region>.amazonaws.com`, and when a new subscription arrives it calls the SubscribeURL sent by SNS to confirm it. No site data is sent in these requests.
+Only if you enable "Bounces & complaints (Amazon SNS)". Amazon SNS posts bounce, complaint and delivery notifications to a REST endpoint of your site. To verify each notification, the plugin downloads the SNS signing certificate from `sns.<region>.amazonaws.com`, and when a new subscription arrives it calls the SubscribeURL sent by SNS to confirm it. No site data is sent in these requests.
 
 * Terms: https://aws.amazon.com/service-terms/
 * Privacy policy: https://aws.amazon.com/privacy/
@@ -137,13 +151,45 @@ All the plugin code is included uncompiled and unminified: there is no build ste
 
 == Frequently Asked Questions ==
 
+= Is KoraSMTP free? =
+
+Yes, completely. There is no Pro version and no feature is locked. You only pay Amazon for the emails you send through Amazon SES, at their usual prices.
+
 = Do I need an Amazon Web Services account? =
 
 Yes. The plugin sends through your own Amazon SES account. You need a verified domain or email address in Amazon SES and either SMTP credentials or an IAM access key.
 
-= Does it work with emails from other plugins? =
+= How do I get my Amazon SES SMTP credentials? =
 
-Yes. Anything that uses wp_mail(), which is practically all of WordPress (WooCommerce, contact forms, password resets…), is sent through Amazon SES.
+In the AWS console, open Amazon SES, choose the region you want to send from, go to "SMTP settings" and click "Create SMTP credentials". AWS shows an SMTP username and password once: paste them into the KoraSMTP connection wizard. If you already have an IAM Secret Access Key, the plugin can also generate the SMTP password from it.
+
+= Should I use SMTP or the Amazon SES API? =
+
+Both deliver the same way. SMTP only needs SMTP credentials and works on most hosts. The SES v2 API sends over HTTPS (port 443), which helps when your host blocks SMTP ports such as 587 or 465, and it needs an IAM access key.
+
+= My Amazon SES account is in the sandbox. What does that mean? =
+
+New Amazon SES accounts start in the sandbox: you can only send to verified addresses and the daily quota is low. Request production access from the Amazon SES account dashboard in the AWS console. The KoraSMTP dashboard shows whether your account is in the sandbox or in production (with an IAM key).
+
+= Why do my emails still go to spam? =
+
+Verify your whole domain in Amazon SES (not just one address), publish the DKIM records SES gives you, add Amazon SES to your SPF record and publish a DMARC record. Send from an address on that domain. KoraSMTP can force the sender address so every plugin uses the verified one.
+
+= Does it work with WooCommerce and contact form plugins? =
+
+Yes. Anything that uses wp_mail(), which is practically all of WordPress (WooCommerce, Contact Form 7, WPForms, Gravity Forms, Elementor forms, password resets…), is sent through Amazon SES.
+
+= Which Amazon SES regions are supported? =
+
+All of them. You choose the region when you create a connection, and you can also enter a custom endpoint (for example FIPS or a VPC endpoint).
+
+= Can I switch from another SMTP plugin? =
+
+Yes. Install KoraSMTP, create your Amazon SES connection and send a test email, then deactivate the other SMTP or mailer plugin so only one plugin handles wp_mail(). Your Amazon SES credentials work the same in any plugin.
+
+= How do I track bounces and complaints? =
+
+Enable "Bounces & complaints (Amazon SNS)" in KoraSMTP, create an Amazon SNS topic, subscribe the HTTPS endpoint the plugin shows you, and point your SES identity notifications to that topic. The plugin confirms the subscription, updates each email in the log and, if you enable the suppression list, stops sending to addresses that bounced or complained.
 
 = Where are the credentials stored? =
 
@@ -167,6 +213,9 @@ If you set a fallback connection, the same email is retried right away with it (
 5. Send test email: check that WordPress delivers correctly through Amazon SES.
 
 == Changelog ==
+
+= 1.3.2 =
+* Clearer plugin directory page: new description, more FAQs (SMTP credentials, sandbox, spam, SMTP vs API, bounces) and updated tags.
 
 = 1.3.1 =
 * A link to leave a review on WordPress.org now appears in the plugin footer, after a successful test email, at the end of the test email and in Documentation → Useful links. No admin notices or pop-ups.

@@ -1,8 +1,8 @@
 <?php
 /**
- * Plugin Name:       KoraSMTP for Amazon SES
+ * Plugin Name:       KoraSMTP – Amazon SES SMTP & API Mailer with Email Logs and Bounce Tracking
  * Description:       Sends WordPress emails through Amazon SES (SMTP or API): multiple connections with sender routing and fallback, email logs, dashboard, identities, alerts and SNS bounces/complaints.
- * Version:           1.3.1
+ * Version:           1.3.2
  * Requires at least: 5.9
  * Requires PHP:      7.4
  * Author:            SL Barrios
@@ -29,7 +29,7 @@ if (defined('ASES_VERSION')) {
     return;
 }
 
-define('ASES_VERSION', '1.3.1');
+define('ASES_VERSION', '1.3.2');
 define('ASES_DB_VERSION', '1.1.0');
 define('ASES_FILE', __FILE__);
 define('ASES_DIR', plugin_dir_path(__FILE__));
