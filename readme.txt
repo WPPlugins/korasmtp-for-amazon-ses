@@ -4,15 +4,17 @@ Tags: amazon ses, aws ses, smtp, email log, email deliverability
 Requires at least: 5.9
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.3.2
+Stable tag: 1.3.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Free Amazon SES / AWS SES SMTP plugin: send WordPress emails via SMTP or API, with email logs, bounce & complaint tracking, alerts and fallback.
+Send WordPress email with Amazon SES via SMTP or API. View logs, resend emails and track bounces with Amazon SNS. All plugin features are free.
 
 == Description ==
 
-**WordPress emails not arriving, or landing in spam?** KoraSMTP sends every WordPress email through your own Amazon SES (AWS SES) account, over SMTP or the Amazon SES API, so password resets, WooCommerce orders and contact form messages reach the inbox.
+**Did a customer miss a WooCommerce order email?** Find the message in WordPress, see which Amazon SES connection handled it and check whether the recipient's mail server accepted it when SNS delivery notifications are enabled.
+
+Connect your own Amazon SES (AWS SES) account via SMTP or the SES v2 API. KoraSMTP includes email logs, resend tools, fallback connections and failure alerts. No paid plugin upgrade is required. AWS usage charges may apply.
 
 Amazon SES is one of the cheapest and most reliable ways to send transactional email. KoraSMTP connects it to WordPress in a few minutes with a step-by-step wizard, then shows you exactly what happened to each email: sent, delivered, bounced or marked as spam.
 
@@ -21,7 +23,7 @@ Amazon SES is one of the cheapest and most reliable ways to send transactional e
 * **100% free.** Amazon SES, email logs, alerts, bounce and complaint handling, fallback and statistics are all included. There is no Pro version, no ads and no tracking.
 * **Made only for Amazon SES.** Every screen is built around SES: regions, SMTP credentials, the SES v2 API, sandbox status, sending quota, identities, DKIM and SNS notifications.
 * **Know what happened to every email.** A full email log with the SES Message-ID, delivery status from Amazon SNS, resend and an automatic suppression list for bounced addresses.
-* **Never lose an email.** A fallback connection retries a failed email right away and you get an alert by email, Slack, Discord, Telegram, Pushover or webhook.
+* **A backup when sending fails.** If Amazon SES rejects an email, a fallback connection can retry it right away, and you can be alerted by email, Slack, Discord, Telegram, Pushover or webhook.
 
 = Works with every plugin that sends email =
 
@@ -173,7 +175,7 @@ New Amazon SES accounts start in the sandbox: you can only send to verified addr
 
 = Why do my emails still go to spam? =
 
-Verify your whole domain in Amazon SES (not just one address), publish the DKIM records SES gives you, add Amazon SES to your SPF record and publish a DMARC record. Send from an address on that domain. KoraSMTP can force the sender address so every plugin uses the verified one.
+Verify your whole domain in Amazon SES and publish the three DKIM records it gives you: this is what makes your emails pass DMARC. With SES's default MAIL FROM domain you do not need to change your SPF record. If you set up a custom MAIL FROM domain, add the MX and SPF records SES shows you for that subdomain. If your domain has no DMARC record, start with one in monitoring mode (p=none). Send from an address on the verified domain; KoraSMTP can force it for every plugin.
 
 = Does it work with WooCommerce and contact form plugins? =
 
@@ -213,6 +215,15 @@ If you set a fallback connection, the same email is retried right away with it (
 5. Send test email: check that WordPress delivers correctly through Amazon SES.
 
 == Changelog ==
+
+= 1.3.3 =
+* Fix: a test email no longer reports success when the tested connection fails and the email leaves through a fallback (another connection or PHP mail()). Tests are also refused, with a clear message, when the connection is incomplete or sending through Amazon SES is disabled.
+* Fix: SNS delivery notifications now mark emails sent by a fallback SES connection as delivered, keeping the note that the fallback was used.
+* Dashboard: no more "100% success" when there are no emails or logging is off; shows how many deliveries were confirmed by SNS.
+* Getting started: the "Verify your domain" step is no longer shown as done without being checked.
+* Corrected advice: no SPF change is needed with SES's default MAIL FROM domain, and the DMARC suggestion no longer replaces an existing record.
+* Clearer plugin directory description.
+* After 7 days of use and some emails sent, the plugin dashboard asks once for an honest review on WordPress.org, with "Maybe later" and "Don't ask again" options. Only on the plugin's own page, never as an admin notice.
 
 = 1.3.2 =
 * Clearer plugin directory page: new description, more FAQs (SMTP credentials, sandbox, spam, SMTP vs API, bounces) and updated tags.

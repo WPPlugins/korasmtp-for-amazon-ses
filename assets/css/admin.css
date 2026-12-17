@@ -398,6 +398,12 @@ body.toplevel_page_korasmtp-for-amazon-ses .error { display: none !important; }
 .ases-checklist .ases-check { width: 20px; height: 20px; border-radius: 50%; flex: none; display: inline-flex; align-items: center; justify-content: center; background: var(--ases-neutral-bg); color: var(--ases-muted); }
 .ases-checklist .ases-check svg { width: 12px; height: 12px; }
 .ases-checklist li.is-done .ases-check { background: var(--ases-success-bg); color: var(--ases-success-fg); }
+.ases-review { border-left: 3px solid var(--ases-brand); }
+.ases-review strong { display: block; color: var(--ases-heading); font-size: 14px; }
+.ases-review p { margin: 4px 0 12px; color: var(--ases-muted); }
+.ases-checklist li.is-unknown .ases-check { background: var(--ases-warning-bg); color: var(--ases-warning-fg); }
+.ases-checklist .ases-check b { font-size: 12px; font-weight: 700; line-height: 1; }
+.ases-checklist .ases-check__tag { font-style: normal; font-weight: 500; font-size: 11px; padding: 1px 6px; margin-left: 4px; border-radius: 999px; background: var(--ases-warning-bg); color: var(--ases-warning-fg); vertical-align: 1px; }
 .ases-checklist li strong { display: block; color: var(--ases-heading); font-weight: 550; font-size: 13px; }
 .ases-checklist li span { color: var(--ases-muted); font-size: 12.5px; }
 

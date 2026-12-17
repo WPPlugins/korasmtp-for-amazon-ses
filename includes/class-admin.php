@@ -5,8 +5,61 @@ class ASES_Admin
 {
     const PAGE = 'korasmtp-for-amazon-ses';
 
-    /** WordPress.org review form (5 stars preselected). */
-    const REVIEW_URL = 'https://wordpress.org/support/plugin/korasmtp-for-amazon-ses/reviews/?filter=5#new-post';
+    /** WordPress.org review form. No rating is suggested. */
+    const REVIEW_URL = 'https://wordpress.org/support/plugin/korasmtp-for-amazon-ses/reviews/#new-post';
+
+    /** Option with the review request state: since (first seen), snooze (until), done. */
+    const REVIEW_OPTION = 'ases_review';
+
+    /** Review request rules: days of use, emails sent and snooze period. */
+    const REVIEW_AFTER_DAYS = 7;
+    const REVIEW_MIN_SENT   = 10;
+    const REVIEW_SNOOZE     = 30;
+
+    private static function review_data()
+    {
+        $data = get_option(self::REVIEW_OPTION);
+        if (!is_array($data) || empty($data['since'])) {
+            // Existing installs start counting from the update that adds this.
+            $data = ['since' => time(), 'snooze' => 0, 'done' => false];
+            update_option(self::REVIEW_OPTION, $data, false);
+        }
+        return $data;
+    }
+
+    /**
+     * Whether to show the review request on the plugin dashboard. Only after
+     * some real use, never again once answered, and never asking for a rating.
+     *
+     * @param int $sent Emails sent successfully (from the logs).
+     */
+    public static function review_due($sent)
+    {
+        $data = self::review_data();
+        if (!empty($data['done']) || time() < (int) $data['snooze']) {
+            return false;
+        }
+        if (time() - (int) $data['since'] < self::REVIEW_AFTER_DAYS * DAY_IN_SECONDS) {
+            return false;
+        }
+        if (!ASES_Settings::is_configured()) {
+            return false;
+        }
+        // Without logs there is no count: days of use and a working setup are enough.
+        return !ASES_Settings::get('general.log_emails') || (int) $sent >= self::REVIEW_MIN_SENT;
+    }
+
+    /** @param string $action 'later' (ask again in 30 days) or 'done' (never ask again). */
+    public static function review_answer($action)
+    {
+        $data = self::review_data();
+        if ($action === 'later') {
+            $data['snooze'] = time() + self::REVIEW_SNOOZE * DAY_IN_SECONDS;
+        } else {
+            $data['done'] = true;
+        }
+        update_option(self::REVIEW_OPTION, $data, false);
+    }
 
     public static function init()
     {
@@ -130,6 +183,8 @@ class ASES_Admin
         wp_enqueue_script('ases-admin', ASES_URL . 'assets/js/admin.js', ['wp-api-fetch'], ASES_VERSION, true);
 
         $user = wp_get_current_user();
+
+        self::review_data(); // Starts the days-of-use count on first visit.
 
         wp_localize_script('ases-admin', 'ASES', [
             'version'   => ASES_VERSION,

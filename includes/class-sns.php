@@ -102,11 +102,16 @@ class ASES_Sns
                 break;
 
             case 'Delivery':
-                if ($log && ASES_Settings::get('sns.track_delivery') && $log['status'] === 'sent') {
+                // 'fallback' too: an email sent by a fallback SES connection has
+                // its own Message-ID. (PHP mail() has none, so it never matches.)
+                // Bounced/complaint emails are never downgraded to delivered.
+                if ($log && ASES_Settings::get('sns.track_delivery') && in_array($log['status'], ['sent', 'fallback'], true)) {
                     $d = $event['delivery'] ?? [];
                     ASES_Logger::update($log['id'], [
                         'status'   => 'delivered',
-                        'response' => sprintf('Delivered %s — %s', $d['timestamp'] ?? '', $d['smtpResponse'] ?? ''),
+                        'response' => sprintf('Delivered %s — %s', $d['timestamp'] ?? '', $d['smtpResponse'] ?? '')
+                            // Keep the record that the fallback was used.
+                            . ($log['status'] === 'fallback' ? "\n" . ((string) ($log['response'] ?? '') !== '' ? $log['response'] : 'Sent with the fallback connection.') : ''),
                     ]);
                 }
                 self::remember_event('delivery', $mid);

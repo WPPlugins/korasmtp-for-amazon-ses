@@ -515,15 +515,27 @@
         var R = d.range, T = d.today, A = d.all_time;
         var ok = function (c) { return (c.sent || 0) + (c.delivered || 0) + (c.fallback || 0); };
         var ko = function (c) { return (c.failed || 0) + (c.bounced || 0) + (c.complaint || 0); };
-        var rate = ok(R) + ko(R) ? Math.round(ok(R) / (ok(R) + ko(R)) * 1000) / 10 : 100;
+        // No emails in the period: show no rate instead of a fake 100%.
+        var hasData = ok(R) + ko(R) > 0;
+        var rate = hasData ? Math.round(ok(R) / (ok(R) + ko(R)) * 1000) / 10 : 0;
+        var sns = state.settings.sns || {};
+        var sentNote = !d.logging ? __f('Last %d days · logging is off', d.days)
+            : !hasData ? __f('Last %d days · no emails in this period', d.days)
+            : __f('Last %1$d days · %2$s%% success', d.days, rate) +
+                (sns.enabled && sns.track_delivery ? ' · ' + __f('%s delivery confirmed', num(R.delivered || 0)) : '');
         var def = connById(state.settings.routing.default);
         var fb = state.settings.routing.fallback;
 
         var setup = '';
+        var iamSetup = conns().filter(function (c) { return c.has_iam; })[0];
         if (!d.configured) {
             setup = '<div class="ases-card"><div class="ases-card__head"><div><h3>' + icon('zap') + ' ' + __('Getting started') + '</h3><p>' + __('Complete these steps to send your WordPress emails through Amazon SES.') + '</p></div><a class="ases-btn ases-btn--brand" href="#/settings/new">' + __('Add connection') + '</a></div>' +
                 '<div class="ases-card__body"><ul class="ases-checklist">' +
-                checkItem(true, __('Verify your domain or email in Amazon SES'), __('AWS Console → SES → Identities. Add the DKIM records to your DNS.')) +
+                checkItem('unknown', __('Verify your domain or email in Amazon SES'),
+                    iamSetup
+                        ? __('Check that your sender domain or email shows as Verified, in the same region as your connection.')
+                        : __('We can’t check this without an IAM key. Make sure your sender domain or email shows as Verified in AWS Console → SES → Identities, in the same region as your connection.'),
+                    iamSetup ? '<a href="#/settings/info/' + esc(iamSetup.id) + '">' + __('See your identities') + '</a>' : '') +
                 checkItem(conns().length > 0, __('Create a connection'), __('SMTP with your SES SMTP credentials, or API with an IAM key.')) +
                 checkItem(d.configured, __('Complete the default connection'), __('Credentials and a verified sender email.')) +
                 checkItem(A.sent > 0, __('Send a test email'), __('From the “Send test” tab.')) +
@@ -540,6 +552,23 @@
             }
         });
 
+        // Review request: only after real use (decided by the server), with no
+        // rating suggested. "Maybe later" asks again in 30 days.
+        var review = '';
+        if (d.review) {
+            var sentAll = ok(A);
+            review = '<div class="ases-card ases-review" data-review-card><div class="ases-card__body">' +
+                '<strong>' + esc(d.logging && sentAll > 0
+                    ? __f('KoraSMTP has sent %s emails through Amazon SES on this site.', num(sentAll))
+                    : __('Thanks for using KoraSMTP to send your emails through Amazon SES.')) + '</strong>' +
+                '<p>' + esc(__('If it has been useful, an honest review on WordPress.org helps other people find it. It takes a minute and it is what keeps this plugin free.')) + '</p>' +
+                '<div class="ases-flex">' +
+                '<a class="ases-btn ases-btn--brand ases-btn--sm" href="' + esc(D.reviewUrl || '') + '" target="_blank" rel="noopener noreferrer" data-review="done">' + __('Leave a review') + '</a>' +
+                '<button type="button" class="ases-btn ases-btn--sm" data-review="later">' + __('Maybe later') + '</button>' +
+                '<button type="button" class="ases-btn ases-btn--sm ases-btn--ghost" data-review="never">' + __('Don’t ask again') + '</button>' +
+                '</div></div></div>';
+        }
+
         var iamConns = conns().filter(function (c) { return c.has_iam; });
         if (!state.accountConn || !connById(state.accountConn) || !connById(state.accountConn).has_iam) {
             state.accountConn = iamConns.length ? iamConns[0].id : '';
@@ -553,9 +582,9 @@
             '<div><span>' + __('Fallback') + '</span><strong>' + (fb ? esc(connTitle(fb)) : __('None')) + '</strong></div>' +
             '<div><span>' + __('Sender') + '</span><strong>' + (def ? esc(def.sender_email) : '—') + '</strong></div>' +
             '</div></div>' +
-            notices + setup +
+            notices + setup + review +
             '<div class="ases-grid ases-grid--4">' +
-            statTile(__('Sent'), num(ok(R)), __f('Last %1$d days · %2$s%% success', d.days, rate), 'var(--ases-chart-sent)') +
+            statTile(__('Sent'), num(ok(R)), sentNote, 'var(--ases-chart-sent)') +
             statTile(__('Failed'), num(ko(R)), __f('%1$s errors · %2$s bounces · %3$s complaints', num(R.failed), num(R.bounced), num(R.complaint)), 'var(--ases-chart-failed)') +
             statTile(__('Today'), num(ok(T)), __f('%1$s failed today · %2$s in total', num(ko(T)), num(A.total)), 'var(--ases-brand)') +
             statTile(__('Active connections'), num(d.connections), __f('%1$s senders · %2$s suppressed', num(d.senders), num(d.suppressed)), 'var(--ases-success-fg)') +
@@ -597,10 +626,22 @@
         });
         on(view, 'change', '[data-account-conn]', function (e, el) { state.accountConn = el.value; loadAccount(false); });
         on(view, 'click', '[data-account-refresh]', function () { loadAccount(true); });
+        on(view, 'click', '[data-review]', function (e, el) {
+            var action = el.getAttribute('data-review');
+            // The "Leave a review" link opens normally; the card just goes away.
+            if (action !== 'done') { e.preventDefault(); }
+            var card = $('[data-review-card]');
+            if (card) { card.remove(); }
+            api('/review', { method: 'POST', data: { action: action === 'later' ? 'later' : 'done' } }).catch(function () {});
+        });
     }
 
-    function checkItem(done, title, text) {
-        return '<li class="' + (done ? 'is-done' : '') + '"><span class="ases-check">' + icon(done ? 'check' : 'chev') + '</span><div><strong>' + esc(title) + '</strong><span>' + esc(text) + '</span></div></li>';
+    // done: true (done), false (pending) or 'unknown' (cannot be checked from here).
+    function checkItem(done, title, text, extraHtml) {
+        var unknown = done === 'unknown';
+        var cls = unknown ? 'is-unknown' : (done ? 'is-done' : '');
+        var mark = unknown ? '<b aria-hidden="true">?</b>' : icon(done ? 'check' : 'chev');
+        return '<li class="' + cls + '"><span class="ases-check">' + mark + '</span><div><strong>' + esc(title) + (unknown ? ' <em class="ases-check__tag">' + __('Not checked') + '</em>' : '') + '</strong><span>' + esc(text) + (extraHtml ? ' ' + extraHtml : '') + '</span></div></li>';
     }
     function statTile(label, value, sub, color) {
         return '<div class="ases-card ases-stat"><div class="ases-stat__label"><i style="background:' + color + '"></i>' + esc(label) + '</div><div class="ases-stat__value">' + value + '</div><div class="ases-stat__sub">' + esc(sub) + '</div></div>';
@@ -1160,7 +1201,7 @@
             html += '<div class="ases-table-wrap ases-mt"><table class="ases-table"><thead><tr><th>' + __('Type') + '</th><th>' + __('Name') + '</th><th>' + __('Value') + '</th></tr></thead><tbody>' + tokens.map(function (t) {
                 var n = t + '._domainkey.' + domain, v = t + '.dkim.amazonses.com';
                 return '<tr><td>CNAME</td><td class="ases-mono"><a href="#" data-copy="' + esc(n) + '">' + esc(n) + '</a></td><td class="ases-mono"><a href="#" data-copy="' + esc(v) + '">' + esc(v) + '</a></td></tr>';
-            }).join('') + '</tbody></table></div><p class="ases-help ases-mt ases-muted">' + __('Click a value to copy it.') + ' ' + __('Also recommended:') + ' <code>_dmarc.' + esc(domain) + '</code> TXT <code>v=DMARC1; p=none;</code></p>';
+            }).join('') + '</tbody></table></div><p class="ases-help ases-mt ases-muted">' + __('Click a value to copy it.') + ' ' + __f('If your domain has no DMARC record yet, you can start with %1$s TXT %2$s. If it already has one, keep it.', '<code>_dmarc.' + esc(domain) + '</code>', '<code>v=DMARC1; p=none;</code>') + '</p>';
         }
         if (mailFrom && mailFrom.MailFromDomain) {
             html += '<p class="ases-mt">' + __('MAIL FROM domain:') + ' <code>' + esc(mailFrom.MailFromDomain) + '</code> (' + esc(mailFrom.MailFromDomainStatus || '') + ')</p>';

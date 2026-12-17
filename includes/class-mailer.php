@@ -178,8 +178,10 @@ class ASES_Mailer
             }
         }
 
+        // A test of one connection never uses a fallback: if that connection
+        // fails, the test must fail too.
         $fallback    = null;
-        $fallback_id = (string) ASES_Settings::get('routing.fallback');
+        $fallback_id = self::$force_connection ? '' : (string) ASES_Settings::get('routing.fallback');
         if ($fallback_id === 'php_mail') {
             $fallback = 'php_mail';
         } elseif ($fallback_id && $fallback_id !== $primary['id'] && !self::$force_connection) {
@@ -439,9 +441,24 @@ class ASES_Mailer
      */
     public static function send_debug($to, $subject, $message, $headers = [], $connection_id = null)
     {
+        // Always test one specific connection (the default one if none is
+        // given), and refuse to send when it cannot be used: otherwise the
+        // email would leave through PHP mail() and the test would look fine.
+        $connection_id = $connection_id ?: ASES_Settings::default_id();
+        $conn          = $connection_id ? ASES_Settings::connection($connection_id) : null;
+        if (!ASES_Settings::get('general.enabled')) {
+            return self::debug_error(__('Sending through Amazon SES is disabled in Settings → General, so the test was not sent.', 'korasmtp-for-amazon-ses'), $connection_id);
+        }
+        if (!$conn) {
+            return self::debug_error(__('There is no Amazon SES connection to test. Add a connection first.', 'korasmtp-for-amazon-ses'), '');
+        }
+        if (!ASES_Settings::is_ready($conn)) {
+            return self::debug_error(__('This connection is incomplete: it needs a sender email and its credentials before it can be tested.', 'korasmtp-for-amazon-ses'), $conn['id']);
+        }
+
         self::$debug            = [];
         self::$force_real       = true;
-        self::$force_connection = $connection_id ?: null;
+        self::$force_connection = $conn['id'];
 
         $error = null;
         $catch = function ($e) use (&$error) {
@@ -461,12 +478,29 @@ class ASES_Mailer
         self::$force_real       = false;
         self::$force_connection = null;
 
+        // Safety net: the test only counts if the tested connection sent it.
+        if ($ok && $result && $result['connection'] !== $conn['id']) {
+            $ok    = false;
+            $error = new WP_Error('ases_wrong_route', __('The email was not sent through the tested connection, so the test does not confirm it works.', 'korasmtp-for-amazon-ses'));
+        }
+
         return [
             'success'    => (bool) $ok,
             'error'      => $error ? $error->get_error_message() : '',
             'log'        => $log,
             'message_id' => $result ? $result['message_id'] : '',
-            'connection' => $result ? $result['connection'] : '',
+            'connection' => $result ? $result['connection'] : $conn['id'],
+        ];
+    }
+
+    private static function debug_error($message, $connection_id)
+    {
+        return [
+            'success'    => false,
+            'error'      => $message,
+            'log'        => [],
+            'message_id' => '',
+            'connection' => (string) $connection_id,
         ];
     }
 

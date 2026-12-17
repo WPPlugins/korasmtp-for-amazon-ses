@@ -16,7 +16,7 @@ function ases_uninstall_site()
     // phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.DirectDatabaseQuery.SchemaChange
     $wpdb->query("DROP TABLE IF EXISTS {$wpdb->prefix}ases_email_logs");
     $wpdb->query("DROP TABLE IF EXISTS {$wpdb->prefix}ases_suppressions");
-    foreach (['ases_settings', 'ases_db_version', 'ases_sns_events', 'ases_alert_suppressed', 'ases_connection_health'] as $option) {
+    foreach (['ases_settings', 'ases_db_version', 'ases_sns_events', 'ases_alert_suppressed', 'ases_connection_health', 'ases_review'] as $option) {
         delete_option($option);
     }
     $wpdb->query("DELETE FROM {$wpdb->options} WHERE option_name LIKE '\_transient\_ases\_account\_%' OR option_name LIKE '\_transient\_timeout\_ases\_account\_%' OR option_name LIKE '\_transient\_ases\_sns\_cert\_%' OR option_name LIKE '\_transient\_timeout\_ases\_sns\_cert\_%'");

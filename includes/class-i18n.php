@@ -56,7 +56,17 @@ class ASES_I18n
             'Complete these steps to send your WordPress emails through Amazon SES.' => __('Complete these steps to send your WordPress emails through Amazon SES.', 'korasmtp-for-amazon-ses'),
             'Add connection' => __('Add connection', 'korasmtp-for-amazon-ses'),
             'Verify your domain or email in Amazon SES' => __('Verify your domain or email in Amazon SES', 'korasmtp-for-amazon-ses'),
-            'AWS Console → SES → Identities. Add the DKIM records to your DNS.' => __('AWS Console → SES → Identities. Add the DKIM records to your DNS.', 'korasmtp-for-amazon-ses'),
+            'Not checked' => __('Not checked', 'korasmtp-for-amazon-ses'),
+            'Check that your sender domain or email shows as Verified, in the same region as your connection.' => __('Check that your sender domain or email shows as Verified, in the same region as your connection.', 'korasmtp-for-amazon-ses'),
+            'We can’t check this without an IAM key. Make sure your sender domain or email shows as Verified in AWS Console → SES → Identities, in the same region as your connection.' => __('We can’t check this without an IAM key. Make sure your sender domain or email shows as Verified in AWS Console → SES → Identities, in the same region as your connection.', 'korasmtp-for-amazon-ses'),
+            'See your identities' => __('See your identities', 'korasmtp-for-amazon-ses'),
+            /* translators: %s: number of emails */
+            'KoraSMTP has sent %s emails through Amazon SES on this site.' => __('KoraSMTP has sent %s emails through Amazon SES on this site.', 'korasmtp-for-amazon-ses'),
+            'Thanks for using KoraSMTP to send your emails through Amazon SES.' => __('Thanks for using KoraSMTP to send your emails through Amazon SES.', 'korasmtp-for-amazon-ses'),
+            'If it has been useful, an honest review on WordPress.org helps other people find it. It takes a minute and it is what keeps this plugin free.' => __('If it has been useful, an honest review on WordPress.org helps other people find it. It takes a minute and it is what keeps this plugin free.', 'korasmtp-for-amazon-ses'),
+            'Leave a review' => __('Leave a review', 'korasmtp-for-amazon-ses'),
+            'Maybe later' => __('Maybe later', 'korasmtp-for-amazon-ses'),
+            'Don’t ask again' => __('Don’t ask again', 'korasmtp-for-amazon-ses'),
             'Create a connection' => __('Create a connection', 'korasmtp-for-amazon-ses'),
             'SMTP with your SES SMTP credentials, or API with an IAM key.' => __('SMTP with your SES SMTP credentials, or API with an IAM key.', 'korasmtp-for-amazon-ses'),
             'Complete the default connection' => __('Complete the default connection', 'korasmtp-for-amazon-ses'),
@@ -85,6 +95,12 @@ class ASES_I18n
             'Sent' => __('Sent', 'korasmtp-for-amazon-ses'),
             /* translators: %1$d: number, %2$s: value */
             'Last %1$d days · %2$s%% success' => __('Last %1$d days · %2$s%% success', 'korasmtp-for-amazon-ses'),
+            /* translators: %d: number of days */
+            'Last %d days · logging is off' => __('Last %d days · logging is off', 'korasmtp-for-amazon-ses'),
+            /* translators: %d: number of days */
+            'Last %d days · no emails in this period' => __('Last %d days · no emails in this period', 'korasmtp-for-amazon-ses'),
+            /* translators: %s: number of emails */
+            '%s delivery confirmed' => __('%s delivery confirmed', 'korasmtp-for-amazon-ses'),
             'Failed' => __('Failed', 'korasmtp-for-amazon-ses'),
             /* translators: %1$s: value, %2$s: value, %3$s: value */
             '%1$s errors · %2$s bounces · %3$s complaints' => __('%1$s errors · %2$s bounces · %3$s complaints', 'korasmtp-for-amazon-ses'),
@@ -312,7 +328,8 @@ class ASES_I18n
             'Name' => __('Name', 'korasmtp-for-amazon-ses'),
             'Value' => __('Value', 'korasmtp-for-amazon-ses'),
             'Click a value to copy it.' => __('Click a value to copy it.', 'korasmtp-for-amazon-ses'),
-            'Also recommended:' => __('Also recommended:', 'korasmtp-for-amazon-ses'),
+            /* translators: %1$s: DMARC record name, %2$s: DMARC record value */
+            'If your domain has no DMARC record yet, you can start with %1$s TXT %2$s. If it already has one, keep it.' => __('If your domain has no DMARC record yet, you can start with %1$s TXT %2$s. If it already has one, keep it.', 'korasmtp-for-amazon-ses'),
             'MAIL FROM domain:' => __('MAIL FROM domain:', 'korasmtp-for-amazon-ses'),
             'Never (keep forever)' => __('Never (keep forever)', 'korasmtp-for-amazon-ses'),
             '7 days' => __('7 days', 'korasmtp-for-amazon-ses'),

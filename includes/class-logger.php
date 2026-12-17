@@ -67,7 +67,7 @@ class ASES_Logger
     public static function find_by_message_id($message_id)
     {
         global $wpdb;
-        return $wpdb->get_row($wpdb->prepare("SELECT id, status FROM " . self::table() . " WHERE message_id = %s LIMIT 1", $message_id), ARRAY_A);
+        return $wpdb->get_row($wpdb->prepare("SELECT id, status, response FROM " . self::table() . " WHERE message_id = %s LIMIT 1", $message_id), ARRAY_A);
     }
 
     /**

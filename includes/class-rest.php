@@ -72,6 +72,10 @@ class ASES_Rest
         /* Sending -------------------------------------------------------- */
         $r('/email/test', 'POST', [__CLASS__, 'send_test']);
         $r('/dashboard', 'GET', [__CLASS__, 'dashboard']);
+        $r('/review', 'POST', function (WP_REST_Request $req) {
+            ASES_Admin::review_answer($req['action'] === 'later' ? 'later' : 'done');
+            return ['ok' => true];
+        });
 
         $r('/tools/smtp-password', 'POST', function (WP_REST_Request $req) {
             $secret = trim((string) $req['secret']);
@@ -434,7 +438,11 @@ class ASES_Rest
             $senders += 1 + count($c['senders']);
         }
 
+        $all_time = ASES_Logger::counts();
+        $sent_ok  = $all_time['sent'] + $all_time['delivered'] + $all_time['fallback'];
+
         return [
+            'review'        => ASES_Admin::review_due($sent_ok),
             'configured'    => ASES_Settings::is_configured(),
             'enabled'       => (bool) ASES_Settings::get('general.enabled'),
             'simulate'      => (bool) ASES_Settings::get('general.simulate'),
@@ -442,7 +450,7 @@ class ASES_Rest
             'sns_enabled'   => (bool) ASES_Settings::get('sns.enabled'),
             'connections'   => count(ASES_Settings::connections()),
             'senders'       => $senders,
-            'all_time'      => ASES_Logger::counts(),
+            'all_time'      => $all_time,
             'range'         => ASES_Logger::counts($from, wp_date('Y-m-d 23:59:59', $now)),
             'today'         => ASES_Logger::counts($today . ' 00:00:00', $today . ' 23:59:59'),
             'series'        => ASES_Logger::series($days),
